@@ -1,0 +1,153 @@
+.pagina {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #101828, #1d2939, #344054);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  font-family: Arial, sans-serif;
+}
+
+.card {
+  width: 100%;
+  max-width: 1100px;
+  background: #ffffff;
+  border-radius: 24px;
+  padding: 32px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+.cabecalho {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.cabecalho h1 {
+  margin: 0;
+  font-size: 34px;
+  color: #101828;
+}
+
+.cabecalho p {
+  color: #667085;
+  margin-top: 8px;
+}
+
+.formulario {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) auto;
+  gap: 16px;
+  margin-bottom: 30px;
+  align-items: end;
+}
+
+.campo {
+  display: flex;
+  flex-direction: column;
+}
+
+.campo label {
+  font-weight: bold;
+  margin-bottom: 6px;
+  color: #344054;
+}
+
+.campo input,
+.input-edicao {
+  padding: 12px;
+  border: 1px solid #d0d5dd;
+  border-radius: 12px;
+  font-size: 15px;
+  outline: none;
+}
+
+.campo input:focus,
+.input-edicao:focus {
+  border-color: #1570ef;
+  box-shadow: 0 0 0 3px rgba(21, 112, 239, 0.15);
+}
+
+.btn {
+  border: none;
+  padding: 11px 16px;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.9;
+}
+
+.inserir {
+  background: #1570ef;
+  height: 44px;
+}
+
+.editar {
+  background: #f79009;
+}
+
+.excluir {
+  background: #d92d20;
+}
+
+.salvar {
+  background: #039855;
+}
+
+.cancelar {
+  background: #667085;
+}
+
+.tabela-container {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+thead {
+  background: #1570ef;
+  color: white;
+}
+
+th,
+td {
+  padding: 16px;
+  text-align: left;
+  border-bottom: 1px solid #eaecf0;
+}
+
+tbody tr:hover {
+  background: #f9fafb;
+}
+
+.acoes {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vazio {
+  text-align: center;
+  color: #667085;
+  padding: 24px;
+}
+
+@media (max-width: 850px) {
+  .formulario {
+    grid-template-columns: 1fr;
+  }
+
+  .inserir {
+    width: 100%;
+  }
+}

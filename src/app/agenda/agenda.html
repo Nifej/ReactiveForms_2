@@ -1,0 +1,114 @@
+<main class="pagina">
+  <section class="card">
+    <div class="cabecalho">
+      <h1>Agenda de Contatos</h1>
+      <p>Cadastre, edite e organize seus contatos de forma simples.</p>
+    </div>
+
+    <form class="formulario" (ngSubmit)="inserirContato()">
+      <div class="campo">
+        <label>Nome</label>
+        <input
+          type="text"
+          name="nome"
+          [(ngModel)]="nome"
+          placeholder="Digite o nome"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label>Telefone</label>
+        <input
+          type="text"
+          name="telefone"
+          [(ngModel)]="telefone"
+          placeholder="(27) 99999-9999"
+          required
+        />
+      </div>
+
+      <div class="campo">
+        <label>E-mail</label>
+        <input
+          type="email"
+          name="email"
+          [(ngModel)]="email"
+          placeholder="exemplo@email.com"
+          required
+        />
+      </div>
+
+      <button class="btn inserir" type="submit">Inserir</button>
+    </form>
+
+    <div class="tabela-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Nome</th>
+            <th>Telefone</th>
+            <th>E-mail</th>
+            <th>Ações</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (contato of contatos; track $index) {
+            <tr>
+              <td>
+                @if (contato.editando) {
+                  <input class="input-edicao" [(ngModel)]="contato.nome" />
+                } @else {
+                  {{ contato.nome }}
+                }
+              </td>
+
+              <td>
+                @if (contato.editando) {
+                  <input class="input-edicao" [(ngModel)]="contato.telefone" />
+                } @else {
+                  {{ contato.telefone }}
+                }
+              </td>
+
+              <td>
+                @if (contato.editando) {
+                  <input class="input-edicao" [(ngModel)]="contato.email" />
+                } @else {
+                  {{ contato.email }}
+                }
+              </td>
+
+              <td class="acoes">
+                @if (contato.editando) {
+                  <button class="btn salvar" (click)="salvarEdicao(contato)">
+                    Salvar Edição
+                  </button>
+
+                  <button class="btn cancelar" (click)="cancelarEdicao(contato)">
+                    Cancelar
+                  </button>
+                } @else {
+                  <button class="btn editar" (click)="editarContato(contato)">
+                    Editar
+                  </button>
+
+                  <button class="btn excluir" (click)="excluirContato($index)">
+                    Excluir
+                  </button>
+                }
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="vazio">
+                Nenhum contato cadastrado ainda.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>

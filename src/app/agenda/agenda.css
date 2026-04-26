@@ -1,44 +1,84 @@
 .pagina {
   min-height: 100vh;
-  background: linear-gradient(135deg, #101828, #1d2939, #344054);
+  background:
+    radial-gradient(circle at top left, rgba(37, 99, 235, 0.35), transparent 35%),
+    linear-gradient(135deg, #0f172a, #1e293b, #334155);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 40px 20px;
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
 }
 
 .card {
   width: 100%;
-  max-width: 1100px;
-  background: #ffffff;
-  border-radius: 24px;
+  max-width: 1150px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
   padding: 32px;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.35);
+  animation: aparecerCard 0.5s ease;
 }
 
-.cabecalho {
-  text-align: center;
+.topo {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
   margin-bottom: 30px;
 }
 
-.cabecalho h1 {
-  margin: 0;
-  font-size: 34px;
-  color: #101828;
+.tag {
+  display: inline-block;
+  background: #dbeafe;
+  color: #1d4ed8;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: bold;
+  margin-bottom: 10px;
 }
 
-.cabecalho p {
-  color: #667085;
+.topo h1 {
+  margin: 0;
+  font-size: 36px;
+  color: #0f172a;
+}
+
+.topo p {
+  color: #64748b;
   margin-top: 8px;
+}
+
+.contador {
+  min-width: 120px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  color: white;
+  border-radius: 22px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 12px 30px rgba(37, 99, 235, 0.35);
+}
+
+.contador strong {
+  display: block;
+  font-size: 34px;
+}
+
+.contador span {
+  font-size: 14px;
 }
 
 .formulario {
   display: grid;
   grid-template-columns: repeat(3, 1fr) auto;
   gap: 16px;
-  margin-bottom: 30px;
-  align-items: end;
+  align-items: start;
+  background: #f8fafc;
+  padding: 22px;
+  border-radius: 22px;
+  margin-bottom: 28px;
+  border: 1px solid #e2e8f0;
 }
 
 .campo {
@@ -48,74 +88,97 @@
 
 .campo label {
   font-weight: bold;
-  margin-bottom: 6px;
-  color: #344054;
+  color: #334155;
+  margin-bottom: 7px;
 }
 
 .campo input,
 .input-edicao {
-  padding: 12px;
-  border: 1px solid #d0d5dd;
-  border-radius: 12px;
+  height: 45px;
+  border-radius: 14px;
+  border: 2px solid #cbd5e1;
+  padding: 0 13px;
   font-size: 15px;
   outline: none;
+  transition: 0.2s;
+  background: white;
 }
 
 .campo input:focus,
 .input-edicao:focus {
-  border-color: #1570ef;
-  box-shadow: 0 0 0 3px rgba(21, 112, 239, 0.15);
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+}
+
+.campo input.valido {
+  border-color: #16a34a;
+  background: #f0fdf4;
+}
+
+.campo input.invalido {
+  border-color: #dc2626;
+  background: #fef2f2;
+  animation: tremer 0.25s ease;
+}
+
+.campo small {
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 5px;
 }
 
 .btn {
   border: none;
-  padding: 11px 16px;
-  border-radius: 12px;
+  border-radius: 13px;
+  padding: 12px 16px;
   color: white;
   font-weight: bold;
   cursor: pointer;
   transition: 0.2s;
+  white-space: nowrap;
 }
 
 .btn:hover {
   transform: translateY(-2px);
-  opacity: 0.9;
+  filter: brightness(1.05);
 }
 
 .inserir {
-  background: #1570ef;
-  height: 44px;
+  background: linear-gradient(135deg, #2563eb, #1d4ed8);
+  height: 45px;
+  margin-top: 27px;
 }
 
 .editar {
-  background: #f79009;
+  background: #f59e0b;
 }
 
 .excluir {
-  background: #d92d20;
+  background: #dc2626;
 }
 
 .salvar {
-  background: #039855;
+  background: #16a34a;
 }
 
 .cancelar {
-  background: #667085;
+  background: #64748b;
 }
 
-.tabela-container {
+.tabela-area {
   overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
 }
 
 table {
   width: 100%;
   border-collapse: collapse;
-  border-radius: 16px;
-  overflow: hidden;
+  background: white;
 }
 
 thead {
-  background: #1570ef;
+  background: #0f172a;
   color: white;
 }
 
@@ -123,11 +186,17 @@ th,
 td {
   padding: 16px;
   text-align: left;
-  border-bottom: 1px solid #eaecf0;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: middle;
 }
 
 tbody tr:hover {
-  background: #f9fafb;
+  background: #f8fafc;
+}
+
+.nome {
+  font-weight: bold;
+  color: #1e293b;
 }
 
 .acoes {
@@ -138,16 +207,77 @@ tbody tr:hover {
 
 .vazio {
   text-align: center;
-  color: #667085;
-  padding: 24px;
+  color: #64748b;
+  padding: 28px;
+  font-weight: bold;
 }
 
-@media (max-width: 850px) {
+.linha-animada {
+  animation: entrarLinha 0.35s ease;
+}
+
+@keyframes aparecerCard {
+  from {
+    opacity: 0;
+    transform: translateY(25px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes entrarLinha {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes tremer {
+  0% {
+    transform: translateX(0);
+  }
+
+  25% {
+    transform: translateX(-4px);
+  }
+
+  50% {
+    transform: translateX(4px);
+  }
+
+  75% {
+    transform: translateX(-4px);
+  }
+
+  100% {
+    transform: translateX(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .topo {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contador {
+    width: 100%;
+  }
+
   .formulario {
     grid-template-columns: 1fr;
   }
 
   .inserir {
     width: 100%;
+    margin-top: 0;
   }
 }

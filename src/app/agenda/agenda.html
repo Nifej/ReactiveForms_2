@@ -1,48 +1,77 @@
 <main class="pagina">
   <section class="card">
-    <div class="cabecalho">
-      <h1>Agenda de Contatos</h1>
-      <p>Cadastre, edite e organize seus contatos de forma simples.</p>
+    <div class="topo">
+      <div>
+        <span class="tag">Angular</span>
+        <h1>Agenda de Contatos</h1>
+        <p>Cadastre, edite, exclua e salve contatos no navegador.</p>
+      </div>
+
+      <div class="contador">
+        <strong>{{ contatos.length }}</strong>
+        <span>contatos</span>
+      </div>
     </div>
 
     <form class="formulario" (ngSubmit)="inserirContato()">
       <div class="campo">
         <label>Nome</label>
+
         <input
           type="text"
           name="nome"
           [(ngModel)]="nome"
-          placeholder="Digite o nome"
-          required
+          placeholder="Ex: João Silva"
+          [class.valido]="tentouEnviar && nome.trim().length >= 3"
+          [class.invalido]="campoNomeInvalido()"
         />
+
+        @if (campoNomeInvalido()) {
+          <small>Digite pelo menos 3 caracteres.</small>
+        }
       </div>
 
       <div class="campo">
         <label>Telefone</label>
+
         <input
           type="text"
           name="telefone"
           [(ngModel)]="telefone"
+          (input)="aplicarMascaraTelefone()"
           placeholder="(27) 99999-9999"
-          required
+          [class.valido]="tentouEnviar && telefone.trim().length >= 14"
+          [class.invalido]="campoTelefoneInvalido()"
         />
+
+        @if (campoTelefoneInvalido()) {
+          <small>Digite um telefone válido.</small>
+        }
       </div>
 
       <div class="campo">
         <label>E-mail</label>
+
         <input
           type="email"
           name="email"
           [(ngModel)]="email"
-          placeholder="exemplo@email.com"
-          required
+          placeholder="contato@email.com"
+          [class.valido]="tentouEnviar && emailValido(email)"
+          [class.invalido]="campoEmailInvalido()"
         />
+
+        @if (campoEmailInvalido()) {
+          <small>Digite um e-mail válido.</small>
+        }
       </div>
 
-      <button class="btn inserir" type="submit">Inserir</button>
+      <button class="btn inserir" type="submit">
+        Inserir
+      </button>
     </form>
 
-    <div class="tabela-container">
+    <div class="tabela-area">
       <table>
         <thead>
           <tr>
@@ -55,18 +84,27 @@
 
         <tbody>
           @for (contato of contatos; track $index) {
-            <tr>
+            <tr class="linha-animada">
               <td>
                 @if (contato.editando) {
-                  <input class="input-edicao" [(ngModel)]="contato.nome" />
+                  <input
+                    class="input-edicao"
+                    [(ngModel)]="contato.nome"
+                    name="nomeEdicao{{$index}}"
+                  />
                 } @else {
-                  {{ contato.nome }}
+                  <span class="nome">{{ contato.nome }}</span>
                 }
               </td>
 
               <td>
                 @if (contato.editando) {
-                  <input class="input-edicao" [(ngModel)]="contato.telefone" />
+                  <input
+                    class="input-edicao"
+                    [(ngModel)]="contato.telefone"
+                    (input)="aplicarMascaraTelefoneEdicao(contato)"
+                    name="telefoneEdicao{{$index}}"
+                  />
                 } @else {
                   {{ contato.telefone }}
                 }
@@ -74,7 +112,11 @@
 
               <td>
                 @if (contato.editando) {
-                  <input class="input-edicao" [(ngModel)]="contato.email" />
+                  <input
+                    class="input-edicao"
+                    [(ngModel)]="contato.email"
+                    name="emailEdicao{{$index}}"
+                  />
                 } @else {
                   {{ contato.email }}
                 }
@@ -82,19 +124,35 @@
 
               <td class="acoes">
                 @if (contato.editando) {
-                  <button class="btn salvar" (click)="salvarEdicao(contato)">
+                  <button
+                    class="btn salvar"
+                    type="button"
+                    (click)="salvarEdicao(contato)"
+                  >
                     Salvar Edição
                   </button>
 
-                  <button class="btn cancelar" (click)="cancelarEdicao(contato)">
+                  <button
+                    class="btn cancelar"
+                    type="button"
+                    (click)="cancelarEdicao(contato)"
+                  >
                     Cancelar
                   </button>
                 } @else {
-                  <button class="btn editar" (click)="editarContato(contato)">
+                  <button
+                    class="btn editar"
+                    type="button"
+                    (click)="editarContato(contato)"
+                  >
                     Editar
                   </button>
 
-                  <button class="btn excluir" (click)="excluirContato($index)">
+                  <button
+                    class="btn excluir"
+                    type="button"
+                    (click)="excluirContato($index)"
+                  >
                     Excluir
                   </button>
                 }
